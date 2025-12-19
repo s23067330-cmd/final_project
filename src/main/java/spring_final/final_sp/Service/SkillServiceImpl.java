@@ -21,25 +21,38 @@ public class SkillServiceImpl implements SkillService {
     @Override
     public Skill getById(Long id) {
         return skillRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Skill not found"));
+                .orElseThrow(() -> new RuntimeException("Skill not found with id: " + id));
     }
 
     @Override
-    public Skill add(Skill skill) {
-        return skillRepository.save(skill);
+    public void add(Skill skill) {  // Исправлено: добавлен тип параметра
+        if (skill == null) {
+            throw new IllegalArgumentException("Skill cannot be null");
+        }
+        skillRepository.save(skill);
     }
 
     @Override
-    public Skill update(Long id, Skill skill) {
+    public void update(Long id, Skill skill) {
+        if (skill == null) {
+            throw new IllegalArgumentException("Skill cannot be null");
+        }
+
         Skill existing = getById(id);
+
+        // Устанавливаем только те поля, которые есть в классе Skill
         existing.setName(skill.getName());
+        existing.setSkillDescription(skill.getSkillDescription());
         existing.setCategory(skill.getCategory());
-        return skillRepository.save(existing);
+
+        skillRepository.save(existing);  // Исправлено: используется skillRepository
     }
 
     @Override
-    public Boolean delete(Long id) {
+    public void delete(Long id) {
+        if (!skillRepository.existsById(id)) {
+            throw new RuntimeException("Skill not found with id: " + id);
+        }
         skillRepository.deleteById(id);
-        return true;
     }
 }

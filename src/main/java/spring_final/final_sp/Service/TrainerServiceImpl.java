@@ -25,21 +25,22 @@ public class TrainerServiceImpl implements TrainerService {
     }
 
     @Override
-    public Trainer add(Trainer trainer) {
-        return trainerRepository.save(trainer);
+    public void add(Trainer trainer) {
+        trainerRepository.save(trainer);
     }
 
     @Override
-    public Trainer update(Long id, Trainer trainer) {
+    public void update(Long id, Trainer trainer) {
         Trainer existing = getById(id);
         existing.setFullName(trainer.getFullName());
         existing.setSpecialization(trainer.getSpecialization());
-        return trainerRepository.save(existing);
+        existing.setLicenseNumber(trainer.getLicenseNumber());
+        existing.setExperienceYears(trainer.getExperienceYears());
+        trainerRepository.save(existing);
     }
 
     @Override
-    public Boolean delete(Long id) {
+    public void delete(Long id) {
         trainerRepository.deleteById(id);
-        return true;
     }
 }

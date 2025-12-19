@@ -5,8 +5,12 @@ import java.util.List;
 
 public interface SkillService {
     List<Skill> getAll();
+
     Skill getById(Long id);
-    Skill add(Skill skill);
-    Skill update(Long id, Skill skill);
-    Boolean delete(Long id);
+
+    void add(Skill skill);
+
+    void update(Long id, Skill skill);
+
+    void delete(Long id);
 }

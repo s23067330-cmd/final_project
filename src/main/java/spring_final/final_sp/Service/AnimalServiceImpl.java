@@ -25,22 +25,21 @@ public class AnimalServiceImpl implements AnimalService {
     }
 
     @Override
-    public Animal add(Animal animal) {
-        return animalRepository.save(animal);
+    public void  add(Animal animal) {
+        animalRepository.save(animal);
     }
 
     @Override
-    public Animal update(Long id, Animal animal) {
+    public void  update(Long id, Animal animal) {
         Animal existing = getById(id);
         existing.setName(animal.getName());
         existing.setSpecies(animal.getSpecies());
         existing.setBreed(animal.getBreed());
-        return animalRepository.save(existing);
+        animalRepository.save(existing);
     }
 
     @Override
-    public Boolean delete(Long id) {
+    public void delete(Long id) {
         animalRepository.deleteById(id);
-        return true;
     }
 }

@@ -6,7 +6,7 @@ import java.util.List;
 public interface TrainerService {
     List<Trainer> getAll();
     Trainer getById(Long id);
-    Trainer add(Trainer trainer);
-    Trainer update(Long id, Trainer trainer);
-    Boolean delete(Long id);
+    void add(Trainer trainer);
+    void update(Long id, Trainer trainer);
+    void delete(Long id);
 }

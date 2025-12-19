@@ -8,9 +8,9 @@ public interface AnimalService {
 
     Animal getById(Long id);
 
-    Animal add(Animal animal);
+    void add(Animal animal);
 
-    Animal update(Long id, Animal animal);
+    void update(Long id, Animal animal);
 
-    Boolean delete(Long id);
+    void delete(Long id);
 }
