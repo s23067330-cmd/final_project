@@ -1,16 +1,12 @@
 package spring_final.final_sp.Service;
 
-import spring_final.final_sp.Entity.Animal;
+import spring_final.final_sp.DTO.AnimalDto;
 import java.util.List;
 
 public interface AnimalService {
-    List<Animal> getAll();
-
-    Animal getById(Long id);
-
-    void add(Animal animal);
-
-    void update(Long id, Animal animal);
-
+    List<AnimalDto> getAll();
+    AnimalDto getById(Long id);
+    AnimalDto add(AnimalDto animalDto);
+    AnimalDto update(Long id, AnimalDto animalDto);
     void delete(Long id);
 }

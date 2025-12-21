@@ -1,0 +1,657 @@
+warning: in the working copy of 'pom.xml', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/pom.xml b/pom.xml[m
+[1mindex 4a13115..b090309 100644[m
+[1m--- a/pom.xml[m
+[1m+++ b/pom.xml[m
+[36m@@ -76,6 +76,11 @@[m
+ 			<artifactId>spring-boot-starter-security-test</artifactId>[m
+ 			<scope>test</scope>[m
+ 		</dependency>[m
+[32m+[m		[32m<dependency>[m
+[32m+[m			[32m<groupId>org.mapstruct</groupId>[m
+[32m+[m			[32m<artifactId>mapstruct</artifactId>[m
+[32m+[m			[32m<version>1.5.5.Final</version>[m
+[32m+[m		[32m</dependency>[m
+ 		<dependency>[m
+ 			<groupId>org.springframework.boot</groupId>[m
+ 			<artifactId>spring-boot-starter-webmvc-test</artifactId>[m
+[1mdiff --git a/src/main/java/spring_final/final_sp/DTO/AnimalDto.java b/src/main/java/spring_final/final_sp/DTO/AnimalDto.java[m
+[1mindex 5abfcf7..badb0d9 100644[m
+[1m--- a/src/main/java/spring_final/final_sp/DTO/AnimalDto.java[m
+[1m+++ b/src/main/java/spring_final/final_sp/DTO/AnimalDto.java[m
+[36m@@ -1,4 +1,17 @@[m
+ package spring_final.final_sp.DTO;[m
+ [m
+[32m+[m[32mimport lombok.AllArgsConstructor;[m
+[32m+[m[32mimport lombok.Data;[m
+[32m+[m[32mimport lombok.NoArgsConstructor;[m
+[32m+[m
+[32m+[m[32m@Data[m
+[32m+[m[32m@AllArgsConstructor[m
+[32m+[m[32m@NoArgsConstructor[m
+ public class AnimalDto {[m
+[31m-}[m
+[32m+[m[32m    private Long id;[m
+[32m+[m[32m    private String nameDto;[m
+[32m+[m[32m    private String species;[m
+[32m+[m[32m    private String breed;[m
+[32m+[m[32m    private String birthDate;[m
+[32m+[m
+[32m+[m[32m}[m
+\ No newline at end of file[m
+[1mdiff --git a/src/main/java/spring_final/final_sp/DTO/SkillDto.java b/src/main/java/spring_final/final_sp/DTO/SkillDto.java[m
+[1mindex 62cda76..a3911a1 100644[m
+[1m--- a/src/main/java/spring_final/final_sp/DTO/SkillDto.java[m
+[1m+++ b/src/main/java/spring_final/final_sp/DTO/SkillDto.java[m
+[36m@@ -1,4 +1,15 @@[m
+ package spring_final.final_sp.DTO;[m
+ [m
+[32m+[m[32mimport lombok.AllArgsConstructor;[m
+[32m+[m[32mimport lombok.Data;[m
+[32m+[m[32mimport lombok.NoArgsConstructor;[m
+[32m+[m
+[32m+[m[32m@Data[m
+[32m+[m[32m@AllArgsConstructor[m
+[32m+[m[32m@NoArgsConstructor[m
+ public class SkillDto {[m
+[31m-}[m
+[32m+[m[32m    private Long id;[m
+[32m+[m[32m    private String nameDTO;[m
+[32m+[m[32m    private String description;[m
+[32m+[m[32m    private String category;[m
+[32m+[m[32m}[m
+\ No newline at end of file[m
+[1mdiff --git a/src/main/java/spring_final/final_sp/DTO/TrainerDto.java b/src/main/java/spring_final/final_sp/DTO/TrainerDto.java[m
+[1mindex 5f8037a..2d69e99 100644[m
+[1m--- a/src/main/java/spring_final/final_sp/DTO/TrainerDto.java[m
+[1m+++ b/src/main/java/spring_final/final_sp/DTO/TrainerDto.java[m
+[36m@@ -1,4 +1,16 @@[m
+ package spring_final.final_sp.DTO;[m
+ [m
+[32m+[m[32mimport lombok.AllArgsConstructor;[m
+[32m+[m[32mimport lombok.Data;[m
+[32m+[m[32mimport lombok.NoArgsConstructor;[m
+[32m+[m
+[32m+[m[32m@Data[m
+[32m+[m[32m@AllArgsConstructor[m
+[32m+[m[32m@NoArgsConstructor[m
+ public class TrainerDto {[m
+[31m-}[m
+[32m+[m[32m    private Long id;[m
+[32m+[m[32m    private String fullNameDTO;[m
+[32m+[m[32m    private String specialization;[m
+[32m+[m[32m    private String licenseNumber;[m
+[32m+[m[32m    private Integer experienceYears;[m
+[32m+[m[32m}[m
+\ No newline at end of file[m
+[1mdiff --git a/src/main/java/spring_final/final_sp/Service/AnimalService.java b/src/main/java/spring_final/final_sp/Service/AnimalService.java[m
+[1mindex 45aca4c..88a2a1b 100644[m
+[1m--- a/src/main/java/spring_final/final_sp/Service/AnimalService.java[m
+[1m+++ b/src/main/java/spring_final/final_sp/Service/AnimalService.java[m
+[36m@@ -1,16 +1,12 @@[m
+ package spring_final.final_sp.Service;[m
+ [m
+[31m-import spring_final.final_sp.Entity.Animal;[m
+[32m+[m[32mimport spring_final.final_sp.DTO.AnimalDto;[m
+ import java.util.List;[m
+ [m
+ public interface AnimalService {[m
+[31m-    List<Animal> getAll();[m
+[31m-[m
+[31m-    Animal getById(Long id);[m
+[31m-[m
+[31m-    void add(Animal animal);[m
+[31m-[m
+[31m-    void update(Long id, Animal animal);[m
+[31m-[m
+[32m+[m[32m    List<AnimalDto> getAll();[m
+[32m+[m[32m    AnimalDto getById(Long id);[m
+[32m+[m[32m    AnimalDto add(AnimalDto animalDto);[m
+[32m+[m[32m    AnimalDto update(Long id, AnimalDto animalDto);[m
+     void delete(Long id);[m
+ }[m
+\ No newline at end of file[m
+[1mdiff --git a/src/main/java/spring_final/final_sp/Service/AnimalServiceImpl.java b/src/main/java/spring_final/final_sp/Service/AnimalServiceImpl.java[m
+[1mindex 544e689..13a31f5 100644[m
+[1m--- a/src/main/java/spring_final/final_sp/Service/AnimalServiceImpl.java[m
+[1m+++ b/src/main/java/spring_final/final_sp/Service/AnimalServiceImpl.java[m
+[36m@@ -1,41 +1,55 @@[m
+ package spring_final.final_sp.Service;[m
+ [m
+[32m+[m[32mimport spring_final.final_sp.DTO.AnimalDto;[m
+ import spring_final.final_sp.Entity.Animal;[m
+[32m+[m[32mimport spring_final.final_sp.mapper.AnimalMapper;[m
+ import spring_final.final_sp.Repository.AnimalRepository;[m
+ import lombok.RequiredArgsConstructor;[m
+ import org.springframework.stereotype.Service;[m
+[32m+[m[32mimport org.springframework.transaction.annotation.Transactional;[m
+ [m
+ import java.util.List;[m
+ [m
+ @Service[m
+ @RequiredArgsConstructor[m
+[32m+[m[32m@Transactional[m
+ public class AnimalServiceImpl implements AnimalService {[m
+ [m
+     private final AnimalRepository animalRepository;[m
+[32m+[m[32m    private final AnimalMapper animalMapper;[m
+ [m
+     @Override[m
+[31m-    public List<Animal> getAll() {[m
+[31m-        return animalRepository.findAll();[m
+[32m+[m[32m    public List<AnimalDto> getAll() {[m
+[32m+[m[32m        List<Animal> animals = animalRepository.findAll();[m
+[32m+[m[32m        return animalMapper.toDtoList(animals);[m
+     }[m
+ [m
+     @Override[m
+[31m-    public Animal getById(Long id) {[m
+[31m-        return animalRepository.findById(id)[m
+[32m+[m[32m    public AnimalDto getById(Long id) {[m
+[32m+[m[32m        Animal animal = animalRepository.findById(id)[m
+                 .orElseThrow(() -> new RuntimeException("Animal not found"));[m
+[32m+[m[32m        return animalMapper.toDto(animal);[m
+     }[m
+ [m
+     @Override[m
+[31m-    public void  add(Animal animal) {[m
+[31m-        animalRepository.save(animal);[m
+[32m+[m[32m    public AnimalDto add(AnimalDto animalDto) {[m
+[32m+[m[32m        Animal animal = animalMapper.toEntity(animalDto);[m
+[32m+[m[32m        Animal saved = animalRepository.save(animal);[m
+[32m+[m[32m        return animalMapper.toDto(saved);[m
+     }[m
+ [m
+     @Override[m
+[31m-    public void  update(Long id, Animal animal) {[m
+[31m-        Animal existing = getById(id);[m
+[31m-        existing.setName(animal.getName());[m
+[31m-        existing.setSpecies(animal.getSpecies());[m
+[31m-        existing.setBreed(animal.getBreed());[m
+[31m-        animalRepository.save(existing);[m
+[32m+[m[32m    public AnimalDto update(Long id, AnimalDto animalDto) {[m
+[32m+[m[32m        Animal existing = animalRepository.findById(id)[m
+[32m+[m[32m                .orElseThrow(() -> new RuntimeException("Animal not found"));[m
+[32m+[m
+[32m+[m[32m        existing.setName(animalDto.getNameDto());[m
+[32m+[m[32m        existing.setSpecies(animalDto.getSpecies());[m
+[32m+[m[32m        existing.setBreed(animalDto.getBreed());[m
+[32m+[m[32m        existing.setBirthDate(animalDto.getBirthDate());[m
+[32m+[m
+[32m+[m[32m        Animal updated = animalRepository.save(existing);[m
+[32m+[m[32m        return animalMapper.toDto(updated);[m
+     }[m
+ [m
+     @Override[m
+[1mdiff --git a/src/main/java/spring_final/final_sp/Service/SkillService.java b/src/main/java/spring_final/final_sp/Service/SkillService.java[m
+[1mindex 3becc0f..a2c11fe 100644[m
+[1m--- a/src/main/java/spring_final/final_sp/Service/SkillService.java[m
+[1m+++ b/src/main/java/spring_final/final_sp/Service/SkillService.java[m
+[36m@@ -1,16 +1,12 @@[m
+ package spring_final.final_sp.Service;[m
+ [m
+[31m-import spring_final.final_sp.Entity.Skill;[m
+[32m+[m[32mimport spring_final.final_sp.DTO.SkillDto;[m
+ import java.util.List;[m
+ [m
+ public interface SkillService {[m
+[31m-    List<Skill> getAll();[m
+[31m-[m
+[31m-    Skill getById(Long id);[m
+[31m-[m
+[31m-    void add(Skill skill);[m
+[31m-[m
+[31m-    void update(Long id, Skill skill);[m
+[31m-[m
+[32m+[m[32m    List<SkillDto> getAll();[m
+[32m+[m[32m    SkillDto getById(Long id);[m
+[32m+[m[32m    SkillDto add(SkillDto skillDto);[m
+[32m+[m[32m    SkillDto update(Long id, SkillDto skillDto);[m
+     void delete(Long id);[m
+ }[m
+\ No newline at end of file[m
+[1mdiff --git a/src/main/java/spring_final/final_sp/Service/SkillServiceImpl.java b/src/main/java/spring_final/final_sp/Service/SkillServiceImpl.java[m
+[1mindex 4844f87..f88953c 100644[m
+[1m--- a/src/main/java/spring_final/final_sp/Service/SkillServiceImpl.java[m
+[1m+++ b/src/main/java/spring_final/final_sp/Service/SkillServiceImpl.java[m
+[36m@@ -1,51 +1,54 @@[m
+ package spring_final.final_sp.Service;[m
+ [m
+[32m+[m[32mimport spring_final.final_sp.DTO.SkillDto;[m
+ import spring_final.final_sp.Entity.Skill;[m
+[32m+[m[32mimport spring_final.final_sp.mapper.SkillMapper;[m
+ import spring_final.final_sp.Repository.SkillRepository;[m
+ import lombok.RequiredArgsConstructor;[m
+ import org.springframework.stereotype.Service;[m
+[32m+[m[32mimport org.springframework.transaction.annotation.Transactional;[m
+ [m
+ import java.util.List;[m
+ [m
+ @Service[m
+ @RequiredArgsConstructor[m
+[32m+[m[32m@Transactional[m
+ public class SkillServiceImpl implements SkillService {[m
+ [m
+     private final SkillRepository skillRepository;[m
+[32m+[m[32m    private final SkillMapper skillMapper;[m
+ [m
+     @Override[m
+[31m-    public List<Skill> getAll() {[m
+[31m-        return skillRepository.findAll();[m
+[32m+[m[32m    public List<SkillDto> getAll() {[m
+[32m+[m[32m        List<Skill> skills = skillRepository.findAll();[m
+[32m+[m[32m        return skillMapper.toDtoList(skills);[m
+     }[m
+ [m
+     @Override[m
+[31m-    public Skill getById(Long id) {[m
+[31m-        return skillRepository.findById(id)[m
+[32m+[m[32m    public SkillDto getById(Long id) {[m
+[32m+[m[32m        Skill skill = skillRepository.findById(id)[m
+                 .orElseThrow(() -> new RuntimeException("Skill not found with id: " + id));[m
+[32m+[m[32m        return skillMapper.toDto(skill);[m
+     }[m
+ [m
+     @Override[m
+[31m-    public void add(Skill skill) {  // Исправлено: добавлен тип параметра[m
+[31m-        if (skill == null) {[m
+[31m-            throw new IllegalArgumentException("Skill cannot be null");[m
+[31m-        }[m
+[31m-        skillRepository.save(skill);[m
+[32m+[m[32m    public SkillDto add(SkillDto skillDto) {[m
+[32m+[m[32m        Skill skill = skillMapper.toEntity(skillDto);[m
+[32m+[m[32m        Skill saved = skillRepository.save(skill);[m
+[32m+[m[32m        return skillMapper.toDto(saved);[m
+     }[m
+ [m
+     @Override[m
+[31m-    public void update(Long id, Skill skill) {[m
+[31m-        if (skill == null) {[m
+[31m-            throw new IllegalArgumentException("Skill cannot be null");[m
+[31m-        }[m
+[31m-[m
+[31m-        Skill existing = getById(id);[m
+[32m+[m[32m    public SkillDto update(Long id, SkillDto skillDto) {[m
+[32m+[m[32m        Skill existing = skillRepository.findById(id)[m
+[32m+[m[32m                .orElseThrow(() -> new RuntimeException("Skill not found with id: " + id));[m
+ [m
+[31m-        // Устанавливаем только те поля, которые есть в классе Skill[m
+[31m-        existing.setName(skill.getName());[m
+[31m-        existing.setSkillDescription(skill.getSkillDescription());[m
+[31m-        existing.setCategory(skill.getCategory());[m
+[32m+[m[32m        existing.setName(skillDto.getNameDTO());[m
+[32m+[m[32m        existing.setSkillDescription(skillDto.getDescription());[m
+[32m+[m[32m        existing.setCategory(skillDto.getCategory());[m
+ [m
+[31m-        skillRepository.save(existing);  // Исправлено: используется skillRepository[m
+[32m+[m[32m        Skill updated = skillRepository.save(existing);[m
+[32m+[m[32m        return skillMapper.toDto(updated);[m
+     }[m
+ [m
+     @Override[m
+[1mdiff --git a/src/main/java/spring_final/final_sp/Service/TrainerService.java b/src/main/java/spring_final/final_sp/Service/TrainerService.java[m
+[1mindex 85863e4..73b2b22 100644[m
+[1m--- a/src/main/java/spring_final/final_sp/Service/TrainerService.java[m
+[1m+++ b/src/main/java/spring_final/final_sp/Service/TrainerService.java[m
+[36m@@ -1,12 +1,12 @@[m
+ package spring_final.final_sp.Service;[m
+ [m
+[31m-import spring_final.final_sp.Entity.Trainer;[m
+[32m+[m[32mimport spring_final.final_sp.DTO.TrainerDto;[m
+ import java.util.List;[m
+ [m
+ public interface TrainerService {[m
+[31m-    List<Trainer> getAll();[m
+[31m-    Trainer getById(Long id);[m
+[31m-    void add(Trainer trainer);[m
+[31m-    void update(Long id, Trainer trainer);[m
+[32m+[m[32m    List<TrainerDto> getAll();[m
+[32m+[m[32m    TrainerDto getById(Long id);[m
+[32m+[m[32m    TrainerDto add(TrainerDto trainerDto);[m
+[32m+[m[32m    TrainerDto update(Long id, TrainerDto trainerDto);[m
+     void delete(Long id);[m
+ }[m
+\ No newline at end of file[m
+[1mdiff --git a/src/main/java/spring_final/final_sp/Service/TrainerServiceImpl.java b/src/main/java/spring_final/final_sp/Service/TrainerServiceImpl.java[m
+[1mindex 95a43c8..d60ab20 100644[m
+[1m--- a/src/main/java/spring_final/final_sp/Service/TrainerServiceImpl.java[m
+[1m+++ b/src/main/java/spring_final/final_sp/Service/TrainerServiceImpl.java[m
+[36m@@ -1,42 +1,55 @@[m
+ package spring_final.final_sp.Service;[m
+ [m
+[32m+[m[32mimport spring_final.final_sp.DTO.TrainerDto;[m
+ import spring_final.final_sp.Entity.Trainer;[m
+[32m+[m[32mimport spring_final.final_sp.mapper.TrainerMapper;[m
+ import spring_final.final_sp.Repository.TrainerRepository;[m
+ import lombok.RequiredArgsConstructor;[m
+ import org.springframework.stereotype.Service;[m
+[32m+[m[32mimport org.springframework.transaction.annotation.Transactional;[m
+ [m
+ import java.util.List;[m
+ [m
+ @Service[m
+ @RequiredArgsConstructor[m
+[32m+[m[32m@Transactional[m
+ public class TrainerServiceImpl implements TrainerService {[m
+ [m
+     private final TrainerRepository trainerRepository;[m
+[32m+[m[32m    private final TrainerMapper trainerMapper;[m
+ [m
+     @Override[m
+[31m-    public List<Trainer> getAll() {[m
+[31m-        return trainerRepository.findAll();[m
+[32m+[m[32m    public List<TrainerDto> getAll() {[m
+[32m+[m[32m        List<Trainer> trainers = trainerRepository.findAll();[m
+[32m+[m[32m        return trainerMapper.toDtoList(trainers);[m
+     }[m
+ [m
+     @Override[m
+[31m-    public Trainer getById(Long id) {[m
+[31m-        return trainerRepository.findById(id)[m
+[32m+[m[32m    public TrainerDto getById(Long id) {[m
+[32m+[m[32m        Trainer trainer = trainerRepository.findById(id)[m
+                 .orElseThrow(() -> new RuntimeException("Trainer not found"));[m
+[32m+[m[32m        return trainerMapper.toDto(trainer);[m
+     }[m
+ [m
+     @Override[m
+[31m-    public void add(Trainer trainer) {[m
+[31m-        trainerRepository.save(trainer);[m
+[32m+[m[32m    public TrainerDto add(TrainerDto trainerDto) {[m
+[32m+[m[32m        Trainer trainer = trainerMapper.toEntity(trainerDto);[m
+[32m+[m[32m        Trainer saved = trainerRepository.save(trainer);[m
+[32m+[m[32m        return trainerMapper.toDto(saved);[m
+     }[m
+ [m
+     @Override[m
+[31m-    public void update(Long id, Trainer trainer) {[m
+[31m-        Trainer existing = getById(id);[m
+[31m-        existing.setFullName(trainer.getFullName());[m
+[31m-        existing.setSpecialization(trainer.getSpecialization());[m
+[31m-        existing.setLicenseNumber(trainer.getLicenseNumber());[m
+[31m-        existing.setExperienceYears(trainer.getExperienceYears());[m
+[31m-        trainerRepository.save(existing);[m
+[32m+[m[32m    public TrainerDto update(Long id, TrainerDto trainerDto) {[m
+[32m+[m[32m        Trainer existing = trainerRepository.findById(id)[m
+[32m+[m[32m                .orElseThrow(() -> new RuntimeException("Trainer not found"));[m
+[32m+[m
+[32m+[m[32m        existing.setFullName(trainerDto.getFullNameDTO());[m
+[32m+[m[32m        existing.setSpecialization(trainerDto.getSpecialization());[m
+[32m+[m[32m        existing.setLicenseNumber(trainerDto.getLicenseNumber());[m
+[32m+[m[32m        existing.setExperienceYears(trainerDto.getExperienceYears());[m
+[32m+[m
+[32m+[m[32m        Trainer updated = trainerRepository.save(existing);[m
+[32m+[m[32m        return trainerMapper.toDto(updated);[m
+     }[m
+ [m
+     @Override[m
+[1mdiff --git a/src/main/java/spring_final/final_sp/controller/AnimalController.java b/src/main/java/spring_final/final_sp/controller/AnimalController.java[m
+[1mindex e4d5f98..3e38fa1 100644[m
+[1m--- a/src/main/java/spring_final/final_sp/controller/AnimalController.java[m
+[1m+++ b/src/main/java/spring_final/final_sp/controller/AnimalController.java[m
+[36m@@ -1,12 +1,14 @@[m
+ package spring_final.final_sp.controller;[m
+ [m
+[31m-import spring_final.final_sp.Entity.Animal;[m
+[32m+[m[32mimport spring_final.final_sp.DTO.AnimalDto;[m
+ import spring_final.final_sp.Service.AnimalService;[m
+ import lombok.RequiredArgsConstructor;[m
+ import org.springframework.http.HttpStatus;[m
+ import org.springframework.http.ResponseEntity;[m
+ import org.springframework.web.bind.annotation.*;[m
+ [m
+[32m+[m[32mimport java.util.List;[m
+[32m+[m
+ @RestController[m
+ @RequiredArgsConstructor[m
+ @RequestMapping("/api/animals")[m
+[36m@@ -15,30 +17,32 @@[m [mpublic class AnimalController {[m
+     private final AnimalService animalService;[m
+ [m
+     @GetMapping[m
+[31m-    public ResponseEntity<?> getAll() {[m
+[31m-        return new ResponseEntity<>(animalService.getAll(), HttpStatus.OK);[m
+[32m+[m[32m    public ResponseEntity<List<AnimalDto>> getAll() {[m
+[32m+[m[32m        List<AnimalDto> animals = animalService.getAll();[m
+[32m+[m[32m        return new ResponseEntity<>(animals, HttpStatus.OK);[m
+     }[m
+ [m
+     @GetMapping("/{id}")[m
+[31m-    public ResponseEntity<?> getById(@PathVariable Long id) {[m
+[31m-        return new ResponseEntity<>(animalService.getById(id), HttpStatus.OK);[m
+[32m+[m[32m    public ResponseEntity<AnimalDto> getById(@PathVariable Long id) {[m
+[32m+[m[32m        AnimalDto animal = animalService.getById(id);[m
+[32m+[m[32m        return new ResponseEntity<>(animal, HttpStatus.OK);[m
+     }[m
+ [m
+     @PostMapping[m
+[31m-    public ResponseEntity<?> add(@RequestBody Animal animal) {[m
+[31m-        animalService.add(animal);[m
+[31m-        return new ResponseEntity<>(HttpStatus.OK);[m
+[32m+[m[32m    public ResponseEntity<AnimalDto> add(@RequestBody AnimalDto animalDto) {[m
+[32m+[m[32m        AnimalDto savedAnimal = animalService.add(animalDto);[m
+[32m+[m[32m        return new ResponseEntity<>(savedAnimal, HttpStatus.CREATED);[m
+     }[m
+ [m
+     @PutMapping("/{id}")[m
+[31m-    public ResponseEntity<?> update(@PathVariable Long id, @RequestBody Animal animal) {[m
+[31m-        animalService.update(id, animal);[m
+[31m-        return new ResponseEntity<>(HttpStatus.OK);[m
+[32m+[m[32m    public ResponseEntity<AnimalDto> update(@PathVariable Long id, @RequestBody AnimalDto animalDto) {[m
+[32m+[m[32m        AnimalDto updatedAnimal = animalService.update(id, animalDto);[m
+[32m+[m[32m        return new ResponseEntity<>(updatedAnimal, HttpStatus.OK);[m
+     }[m
+ [m
+     @DeleteMapping("/{id}")[m
+[31m-    public ResponseEntity<?> delete(@PathVariable Long id) {[m
+[32m+[m[32m    public ResponseEntity<Void> delete(@PathVariable Long id) {[m
+         animalService.delete(id);[m
+[31m-        return new ResponseEntity<>(HttpStatus.OK);[m
+[32m+[m[32m        return new ResponseEntity<>(HttpStatus.NO_CONTENT);[m
+     }[m
+ }[m
+\ No newline at end of file[m
+[1mdiff --git a/src/main/java/spring_final/final_sp/controller/SkillController.java b/src/main/java/spring_final/final_sp/controller/SkillController.java[m
+[1mindex 42f3325..5496b23 100644[m
+[1m--- a/src/main/java/spring_final/final_sp/controller/SkillController.java[m
+[1m+++ b/src/main/java/spring_final/final_sp/controller/SkillController.java[m
+[36m@@ -1,12 +1,14 @@[m
+ package spring_final.final_sp.controller;[m
+ [m
+[31m-import spring_final.final_sp.Entity.Skill;[m
+[32m+[m[32mimport spring_final.final_sp.DTO.SkillDto;[m
+ import spring_final.final_sp.Service.SkillService;[m
+ import lombok.RequiredArgsConstructor;[m
+ import org.springframework.http.HttpStatus;[m
+ import org.springframework.http.ResponseEntity;[m
+ import org.springframework.web.bind.annotation.*;[m
+ [m
+[32m+[m[32mimport java.util.List;[m
+[32m+[m
+ @RestController[m
+ @RequiredArgsConstructor[m
+ @RequestMapping("/api/skills")[m
+[36m@@ -15,30 +17,28 @@[m [mpublic class SkillController {[m
+     private final SkillService skillService;[m
+ [m
+     @GetMapping[m
+[31m-    public ResponseEntity<?> getAll() {[m
+[32m+[m[32m    public ResponseEntity<List<SkillDto>> getAll() {[m
+         return new ResponseEntity<>(skillService.getAll(), HttpStatus.OK);[m
+     }[m
+ [m
+     @GetMapping("/{id}")[m
+[31m-    public ResponseEntity<?> getById(@PathVariable Long id) {[m
+[32m+[m[32m    public ResponseEntity<SkillDto> getById(@PathVariable Long id) {[m
+         return new ResponseEntity<>(skillService.getById(id), HttpStatus.OK);[m
+     }[m
+ [m
+     @PostMapping[m
+[31m-    public ResponseEntity<?> add(@RequestBody Skill skill) {[m
+[31m-        skillService.add(skill);[m
+[31m-        return new ResponseEntity<>(HttpStatus.OK);[m
+[32m+[m[32m    public ResponseEntity<SkillDto> add(@RequestBody SkillDto skillDto) {[m
+[32m+[m[32m        return new ResponseEntity<>(skillService.add(skillDto), HttpStatus.CREATED);[m
+     }[m
+ [m
+     @PutMapping("/{id}")[m
+[31m-    public ResponseEntity<?> update(@PathVariable Long id, @RequestBody Skill skill) {[m
+[31m-        skillService.update(id, skill);[m
+[31m-        return new ResponseEntity<>(HttpStatus.OK);[m
+[32m+[m[32m    public ResponseEntity<SkillDto> update(@PathVariable Long id, @RequestBody SkillDto skillDto) {[m
+[32m+[m[32m        return new ResponseEntity<>(skillService.update(id, skillDto), HttpStatus.OK);[m
+     }[m
+ [m
+     @DeleteMapping("/{id}")[m
+[31m-    public ResponseEntity<?> delete(@PathVariable Long id) {[m
+[32m+[m[32m    public ResponseEntity<Void> delete(@PathVariable Long id) {[m
+         skillService.delete(id);[m
+[31m-        return new ResponseEntity<>(HttpStatus.OK);[m
+[32m+[m[32m        return new ResponseEntity<>(HttpStatus.NO_CONTENT);[m
+     }[m
+ }[m
+\ No newline at end of file[m
+[1mdiff --git a/src/main/java/spring_final/final_sp/controller/TrainerController.java b/src/main/java/spring_final/final_sp/controller/TrainerController.java[m
+[1mindex 4126822..b986af9 100644[m
+[1m--- a/src/main/java/spring_final/final_sp/controller/TrainerController.java[m
+[1m+++ b/src/main/java/spring_final/final_sp/controller/TrainerController.java[m
+[36m@@ -1,12 +1,14 @@[m
+ package spring_final.final_sp.controller;[m
+ [m
+[31m-import spring_final.final_sp.Entity.Trainer;[m
+[32m+[m[32mimport spring_final.final_sp.DTO.TrainerDto;[m
+ import spring_final.final_sp.Service.TrainerService;[m
+ import lombok.RequiredArgsConstructor;[m
+ import org.springframework.http.HttpStatus;[m
+ import org.springframework.http.ResponseEntity;[m
+ import org.springframework.web.bind.annotation.*;[m
+ [m
+[32m+[m[32mimport java.util.List;[m
+[32m+[m
+ @RestController[m
+ @RequiredArgsConstructor[m
+ @RequestMapping("/api/trainers")[m
+[36m@@ -15,30 +17,28 @@[m [mpublic class TrainerController {[m
+     private final TrainerService trainerService;[m
+ [m
+     @GetMapping[m
+[31m-    public ResponseEntity<?> getAll() {[m
+[32m+[m[32m    public ResponseEntity<List<TrainerDto>> getAll() {[m
+         return new ResponseEntity<>(trainerService.getAll(), HttpStatus.OK);[m
+     }[m
+ [m
+     @GetMapping("/{id}")[m
+[31m-    public ResponseEntity<?> getById(@PathVariable Long id) {[m
+[32m+[m[32m    public ResponseEntity<TrainerDto> getById(@PathVariable Long id) {[m
+         return new ResponseEntity<>(trainerService.getById(id), HttpStatus.OK);[m
+     }[m
+ [m
+     @PostMapping[m
+[31m-    public ResponseEntity<?> add(@RequestBody Trainer trainer) {[m
+[31m-        trainerService.add(trainer);[m
+[31m-        return new ResponseEntity<>(HttpStatus.OK);[m
+[32m+[m[32m    public ResponseEntity<TrainerDto> add(@RequestBody TrainerDto trainerDto) {[m
+[32m+[m[32m        return new ResponseEntity<>(trainerService.add(trainerDto), HttpStatus.CREATED);[m
+     }[m
+ [m
+     @PutMapping("/{id}")[m
+[31m-    public ResponseEntity<?> update(@PathVariable Long id, @RequestBody Trainer trainer) {[m
+[31m-        trainerService.update(id, trainer);[m
+[31m-        return new ResponseEntity<>(HttpStatus.OK);[m
+[32m+[m[32m    public ResponseEntity<TrainerDto> update(@PathVariable Long id, @RequestBody TrainerDto trainerDto) {[m
+[32m+[m[32m        return new ResponseEntity<>(trainerService.update(id, trainerDto), HttpStatus.OK);[m
+     }[m
+ [m
+     @DeleteMapping("/{id}")[m
+[31m-    public ResponseEntity<?> delete(@PathVariable Long id) {[m
+[32m+[m[32m    public ResponseEntity<Void> delete(@PathVariable Long id) {[m
+         trainerService.delete(id);[m
+[31m-        return new ResponseEntity<>(HttpStatus.OK);[m
+[32m+[m[32m        return new ResponseEntity<>(HttpStatus.NO_CONTENT);[m
+     }[m
+ }[m
+\ No newline at end of file[m
+[1mdiff --git a/src/main/java/spring_final/final_sp/mapper/AnimalMapper.java b/src/main/java/spring_final/final_sp/mapper/AnimalMapper.java[m
+[1mindex 5847000..1d30df5 100644[m
+[1m--- a/src/main/java/spring_final/final_sp/mapper/AnimalMapper.java[m
+[1m+++ b/src/main/java/spring_final/final_sp/mapper/AnimalMapper.java[m
+[36m@@ -1,4 +1,20 @@[m
+ package spring_final.final_sp.mapper;[m
+ [m
+[31m-public class AnimalMapper {[m
+[31m-}[m
+[32m+[m[32mimport spring_final.final_sp.DTO.AnimalDto;[m
+[32m+[m[32mimport spring_final.final_sp.Entity.Animal;[m
+[32m+[m[32mimport org.mapstruct.Mapper;[m
+[32m+[m[32mimport org.mapstruct.Mapping;[m
+[32m+[m
+[32m+[m[32mimport java.util.List;[m
+[32m+[m
+[32m+[m[32m@Mapper(componentModel = "spring")[m
+[32m+[m[32mpublic interface AnimalMapper {[m
+[32m+[m
+[32m+[m[32m    @Mapping(target = "nameDto", source = "name")[m
+[32m+[m[32m    AnimalDto toDto(Animal animal);[m
+[32m+[m
+[32m+[m[32m    @Mapping(target = "name", source = "nameDto")[m
+[32m+[m[32m    Animal toEntity(AnimalDto animalDto);[m
+[32m+[m
+[32m+[m[32m    List<AnimalDto> toDtoList(List<Animal> animals);[m
+[32m+[m[32m}[m
+\ No newline at end of file[m
+[1mdiff --git a/src/main/java/spring_final/final_sp/mapper/SkillMapper.java b/src/main/java/spring_final/final_sp/mapper/SkillMapper.java[m
+[1mindex f469b0b..17521f4 100644[m
+[1m--- a/src/main/java/spring_final/final_sp/mapper/SkillMapper.java[m
+[1m+++ b/src/main/java/spring_final/final_sp/mapper/SkillMapper.java[m
+[36m@@ -1,4 +1,20 @@[m
+ package spring_final.final_sp.mapper;[m
+ [m
+[31m-public class SkillMapper {[m
+[31m-}[m
+[32m+[m[32mimport spring_final.final_sp.DTO.SkillDto;[m
+[32m+[m[32mimport spring_final.final_sp.Entity.Skill;[m
+[32m+[m[32mimport org.mapstruct.Mapper;[m
+[32m+[m[32mimport org.mapstruct.Mapping;[m
+[32m+[m
+[32m+[m[32mimport java.util.List;[m
+[32m+[m
+[32m+[m[32m@Mapper(componentModel = "spring")[m
+[32m+[m[32mpublic interface SkillMapper {[m
+[32m+[m
+[32m+[m[32m    @Mapping(target = "nameDTO", source = "name")[m
+[32m+[m[32m    SkillDto toDto(Skill skill);[m
+[32m+[m
+[32m+[m[32m    @Mapping(target = "name", source = "nameDTO")[m
+[32m+[m[32m    Skill toEntity(SkillDto skillDto);[m
+[32m+[m
+[32m+[m[32m    List<SkillDto> toDtoList(List<Skill> skills);[m
+[32m+[m[32m}[m
+\ No newline at end of file[m
+[1mdiff --git a/src/main/java/spring_final/final_sp/mapper/TrainerMapper.java b/src/main/java/spring_final/final_sp/mapper/TrainerMapper.java[m
+[1mindex ab55eba..fab9775 100644[m
+[1m--- a/src/main/java/spring_final/final_sp/mapper/TrainerMapper.java[m
+[1m+++ b/src/main/java/spring_final/final_sp/mapper/TrainerMapper.java[m
+[36m@@ -1,4 +1,20 @@[m
+ package spring_final.final_sp.mapper;[m
+ [m
+[31m-public class TrainerMapper {[m
+[31m-}[m
+[32m+[m[32mimport spring_final.final_sp.DTO.TrainerDto;[m
+[32m+[m[32mimport spring_final.final_sp.Entity.Trainer;[m
+[32m+[m[32mimport org.mapstruct.Mapper;[m
+[32m+[m[32mimport org.mapstruct.Mapping;[m
+[32m+[m
+[32m+[m[32mimport java.util.List;[m
+[32m+[m
+[32m+[m[32m@Mapper(componentModel = "spring")[m
+[32m+[m[32mpublic interface TrainerMapper {[m
+[32m+[m
+[32m+[m[32m    @Mapping(target = "fullNameDto", source = "fullName")[m
+[32m+[m[32m    TrainerDto toDto(Trainer trainer);[m
+[32m+[m
+[32m+[m[32m    @Mapping(target = "fullName", source = "fullNameDto")[m
+[32m+[m[32m    Trainer toEntity(TrainerDto trainerDto);[m
+[32m+[m
+[32m+[m[32m    List<TrainerDto> toDtoList(List<Trainer> trainers);[m
+[32m+[m[32m}[m
+\ No newline at end of file[m

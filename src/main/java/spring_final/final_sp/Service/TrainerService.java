@@ -1,12 +1,12 @@
 package spring_final.final_sp.Service;
 
-import spring_final.final_sp.Entity.Trainer;
+import spring_final.final_sp.DTO.TrainerDto;
 import java.util.List;
 
 public interface TrainerService {
-    List<Trainer> getAll();
-    Trainer getById(Long id);
-    void add(Trainer trainer);
-    void update(Long id, Trainer trainer);
+    List<TrainerDto> getAll();
+    TrainerDto getById(Long id);
+    TrainerDto add(TrainerDto trainerDto);
+    TrainerDto update(Long id, TrainerDto trainerDto);
     void delete(Long id);
 }

@@ -1,51 +1,54 @@
 package spring_final.final_sp.Service;
 
+import spring_final.final_sp.DTO.SkillDto;
 import spring_final.final_sp.Entity.Skill;
+import spring_final.final_sp.mapper.SkillMapper;
 import spring_final.final_sp.Repository.SkillRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class SkillServiceImpl implements SkillService {
 
     private final SkillRepository skillRepository;
+    private final SkillMapper skillMapper;
 
     @Override
-    public List<Skill> getAll() {
-        return skillRepository.findAll();
+    public List<SkillDto> getAll() {
+        List<Skill> skills = skillRepository.findAll();
+        return skillMapper.toDtoList(skills);
     }
 
     @Override
-    public Skill getById(Long id) {
-        return skillRepository.findById(id)
+    public SkillDto getById(Long id) {
+        Skill skill = skillRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Skill not found with id: " + id));
+        return skillMapper.toDto(skill);
     }
 
     @Override
-    public void add(Skill skill) {  // Исправлено: добавлен тип параметра
-        if (skill == null) {
-            throw new IllegalArgumentException("Skill cannot be null");
-        }
-        skillRepository.save(skill);
+    public SkillDto add(SkillDto skillDto) {
+        Skill skill = skillMapper.toEntity(skillDto);
+        Skill saved = skillRepository.save(skill);
+        return skillMapper.toDto(saved);
     }
 
     @Override
-    public void update(Long id, Skill skill) {
-        if (skill == null) {
-            throw new IllegalArgumentException("Skill cannot be null");
-        }
+    public SkillDto update(Long id, SkillDto skillDto) {
+        Skill existing = skillRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Skill not found with id: " + id));
 
-        Skill existing = getById(id);
+        existing.setName(skillDto.getNameDTO());
+        existing.setSkillDescription(skillDto.getDescription());
+        existing.setCategory(skillDto.getCategory());
 
-        // Устанавливаем только те поля, которые есть в классе Skill
-        existing.setName(skill.getName());
-        existing.setSkillDescription(skill.getSkillDescription());
-        existing.setCategory(skill.getCategory());
-
-        skillRepository.save(existing);  // Исправлено: используется skillRepository
+        Skill updated = skillRepository.save(existing);
+        return skillMapper.toDto(updated);
     }
 
     @Override
