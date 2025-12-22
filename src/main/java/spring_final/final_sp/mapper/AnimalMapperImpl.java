@@ -1,8 +1,9 @@
 package spring_final.final_sp.mapper;
 
+import org.springframework.stereotype.Component;
 import spring_final.final_sp.DTO.AnimalDto;
 import spring_final.final_sp.Entity.Animal;
-import org.springframework.stereotype.Component;
+
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -16,6 +17,9 @@ public class AnimalMapperImpl implements AnimalMapper {
         AnimalDto dto = new AnimalDto();
         dto.setId(animal.getId());
         dto.setNameDto(animal.getName());
+        dto.setSpecies(animal.getSpecies());
+        dto.setBreed(animal.getBreed());
+        dto.setBirthDate(animal.getBirthDate());
         return dto;
     }
 
@@ -26,6 +30,9 @@ public class AnimalMapperImpl implements AnimalMapper {
         Animal animal = new Animal();
         animal.setId(animalDto.getId());
         animal.setName(animalDto.getNameDto());
+        animal.setSpecies(animalDto.getSpecies());
+        animal.setBreed(animalDto.getBreed());
+        animal.setBirthDate(animalDto.getBirthDate());
         return animal;
     }
 
